@@ -157,11 +157,8 @@ path = maze.shortest_path()  # e.g. ['E', 'E', 'S', 'S', 'W', ...]
 - Graph theory background on spanning trees and cycle rank, used to
   reason about the loop-adding step in Pac-Man mode.
 
-**AI usage:** an AI assistant (Claude) was used to help design the
-project architecture, implement the maze generator, solver, exporter,
-ASCII renderer, and packaging, and to write this documentation. Every
-generated piece was run and tested (coherence, border-closure, no-3x3,
-solvability checks across multiple seeds) before being accepted, and
+**AI usage:** AI was used to help design the ASCII renderer, and packaging.
+Every generated piece was run and tested before being accepted, and
 escheffe and fgallape reviewed and can explain each module's logic.
 
 ## Team and project management
