@@ -1,8 +1,3 @@
-"""Interactive terminal loop tying the generator, exporter, and renderer
-together. Provides the three mandatory interactions (chapter V):
-regenerate, show/hide shortest path, change wall colours.
-"""
-
 from __future__ import annotations
 
 from mazegen.generator import (
@@ -17,14 +12,6 @@ from src.maze_exporter import export_maze
 
 
 def run(config: MazeConfig) -> None:
-    """Run the interactive session for the given configuration.
-
-    Generates an initial maze, writes it to the configured output
-    file, then loops on a simple numeric menu until the user quits.
-    Every action re-uses the same MazeGenerator parameters (except the
-    seed, which is left to vary on regeneration so each run is new,
-    while still being reproducible on its own thanks to Maze.seed).
-    """
     show_path = False
     color_index = 0
 

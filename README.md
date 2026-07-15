@@ -13,7 +13,7 @@ change wall colours.
 ## Instructions
 
 ```bash
-# install dev/lint dependencies
+# install dev/lint/build dependencies
 make install
 
 # run with the provided default config
@@ -29,12 +29,21 @@ make debug
 # lint (flake8 + mypy, exact flags required by the subject)
 make lint
 
+# rebuild reusable package (.whl at repo root)
+make build-package
+
 # clean caches/build artefacts
 make clean
 ```
 
 Requires Python 3.10+. No third-party runtime dependencies — only the
 standard library.
+
+### Reusable package install (in another project / venv)
+
+```bash
+pip install mazegen-1.0.0-py3-none-any.whl
+```
 
 ### Interactive controls
 
@@ -48,6 +57,7 @@ Once running, the terminal menu offers:
 ## Configuration file format
 
 One `KEY=VALUE` pair per line; lines starting with `#` are ignored.
+Keys are case-insensitive because the parser normalizes them to uppercase.
 
 | Key           | Description                     | Example              |
 |---------------|----------------------------------|----------------------|
@@ -60,6 +70,18 @@ One `KEY=VALUE` pair per line; lines starting with `#` are ignored.
 | `SEED`        | *(optional)* RNG seed for reproducibility | `SEED=42`      |
 
 See `default_config.txt` for a working example.
+
+Complete example:
+
+```text
+WIDTH=20
+HEIGHT=15
+ENTRY=0,0
+EXIT=19,14
+OUTPUT_FILE=maze.txt
+PERFECT=False
+SEED=42
+```
 
 ## Maze generation algorithm
 
@@ -98,6 +120,12 @@ and the interactive controller — is project-specific glue that imports
 `mazegen`, not the other way around.
 
 ### mazegen usage documentation
+
+Create venvs and install the wheel in each one to test that the package is
+
+```bash
+python3 -m venv venv_test && . venv_test/bin/activate
+```
 
 Install it on its own:
 
@@ -156,10 +184,13 @@ path = maze.shortest_path()  # e.g. ['E', 'E', 'S', 'S', 'W', ...]
 - Python `dataclasses`, `typing`, and `pathlib` standard library docs.
 - Graph theory background on spanning trees and cycle rank, used to
   reason about the loop-adding step in Pac-Man mode.
+- 42 subject attachment: output validator / analyzer scripts used during
+  verification of exported maze format and connectivity.
 
-**AI usage:** AI was used to help design the ASCII renderer, and packaging.
-Every generated piece was run and tested before being accepted, and
-escheffe and fgallape reviewed and can explain each module's logic.
+**AI usage:** AI was used for implementation support in specific parts:
+ASCII renderer formatting, packaging/wheel setup and final validation
+against subject requirements were reviewed and adjusted manually by
+escheffe and fgallape before acceptance.
 
 ## Team and project management
 

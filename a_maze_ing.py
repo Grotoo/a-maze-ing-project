@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""a_maze_ing.py: mandatory entry point for the A-Maze-ing project.
-
-Usage:
-    python3 a_maze_ing.py config.txt
-"""
 
 from __future__ import annotations
 
@@ -16,11 +11,6 @@ from src.errors import AMazeIngError
 
 
 def main(argv: list[str]) -> int:
-    """Parse arguments, load config, and start the interactive session.
-
-    Returns:
-        Process exit code: 0 on success, 1 on any handled error.
-    """
     if len(argv) != 2:
         print(f"Usage: python3 {argv[0]} <config_file>", file=sys.stderr)
         return 1

@@ -26,8 +26,6 @@ lint-strict:
 	flake8 .
 	mypy . --strict
 
-# Not a mandatory target, but useful: rebuilds the mazegen-*.whl at the
-# repo root from source, exactly as it will be re-checked at evaluation.
 build-package:
 	pip install --break-system-packages build
 	python3 -m build --wheel --outdir .
